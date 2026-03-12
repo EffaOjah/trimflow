@@ -16,6 +16,8 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TrustSafety from './pages/TrustSafety'
 import Careers from './pages/Careers'
 import Blog from './pages/Blog'
+import BarberLanding from './pages/BarberLanding'
+import BarberFeatures from './pages/BarberFeatures'
 import BackToTop from './components/BackToTop'
 import AnimatedPage from './components/AnimatedPage'
 import ScrollToTop from './components/ScrollToTop'
@@ -37,6 +39,8 @@ function AnimatedRoutes() {
         <Route path="/safety" element={<AnimatedPage><Navbar /><TrustSafety /><Footer /></AnimatedPage>} />
         <Route path="/careers" element={<AnimatedPage><Navbar /><Careers /><Footer /></AnimatedPage>} />
         <Route path="/blog" element={<AnimatedPage><Navbar /><Blog /><Footer /></AnimatedPage>} />
+        <Route path="/business" element={<AnimatedPage><BarberLanding /></AnimatedPage>} />
+        <Route path="/business/features" element={<AnimatedPage><BarberFeatures /></AnimatedPage>} />
         <Route path="/barber/:id" element={<AnimatedPage><Navbar /><BarberProfile /><Footer /></AnimatedPage>} />
         
         {/* Dashboard Routes (No main Navbar/Footer) */}

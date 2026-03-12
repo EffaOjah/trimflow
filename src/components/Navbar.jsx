@@ -32,7 +32,7 @@ const Navbar = () => {
               <button className="text-[11px] font-bold uppercase tracking-widest text-slate-900 px-5 py-2.5 rounded-xl hover:bg-slate-50 transition-colors">
                 Sign In
               </button>
-              <Link to="/dashboard">
+              <Link to="/business" target="_blank" rel="noopener noreferrer">
                 <button className="bg-primary text-white text-[10px] font-bold uppercase tracking-[0.2em] px-8 py-3 rounded-xl hover:bg-blue-700 transition-all shadow-xl shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0">
                   List your business
                 </button>
@@ -109,7 +109,7 @@ const Navbar = () => {
                   <button className="w-full text-center font-bold text-slate-900 py-5 rounded-2xl hover:bg-slate-50 transition-colors border-2 border-slate-100">
                     Sign In
                   </button>
-                  <Link to="/dashboard" onClick={() => setIsOpen(false)}>
+                  <Link to="/business" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)}>
                     <button className="w-full bg-primary text-white font-bold py-5 rounded-2xl shadow-2xl shadow-primary/30 active:scale-95 transition-all text-lg">
                       List your business
                     </button>

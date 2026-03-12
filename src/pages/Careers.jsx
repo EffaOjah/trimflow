@@ -1,6 +1,9 @@
 import React from 'react';
 
 const Careers = () => {
+  React.useEffect(() => {
+    document.title = "Join the Team | Careers at TrimFlow";
+  }, []);
   const benefits = [
     {
       icon: "rocket_launch",

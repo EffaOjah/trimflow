@@ -1,6 +1,9 @@
 import React from 'react';
 
 const About = () => {
+  React.useEffect(() => {
+    document.title = "About TrimFlow - Redefining Grooming in Nigeria";
+  }, []);
   return (
     <div className="bg-[#fafbff]">
       {/* Hero Section */}

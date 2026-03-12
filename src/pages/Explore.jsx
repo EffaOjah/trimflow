@@ -63,6 +63,9 @@ const barbers = [
 ];
 
 const Explore = () => {
+  React.useEffect(() => {
+    document.title = "Explore Top Barbers | TrimFlow Marketplace";
+  }, []);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 

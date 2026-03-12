@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const AreYouABarber = () => {
   return (
@@ -46,28 +47,32 @@ const AreYouABarber = () => {
               Join Nigeria's fastest-growing barber marketplace. Manage your bookings and get discovered by thousands of clients.
             </p>
             <div className="flex flex-wrap gap-4">
-              <motion.button 
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-primary text-white font-bold px-10 py-5 rounded-2xl hover:bg-blue-700 transition-all shadow-2xl shadow-primary/40 active:scale-95"
-              >
-                Join Now
-              </motion.button>
-              <motion.button 
-                whileHover={{ backgroundColor: "rgba(255,255,255,0.2)" }}
-                className="bg-white/10 backdrop-blur-md text-white border border-white/10 font-bold px-10 py-5 rounded-2xl transition-all"
-              >
-                Learn More
-              </motion.button>
+              <Link to="/business" target="_blank" rel="noopener noreferrer">
+                <motion.button 
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-primary text-white font-bold px-10 py-5 rounded-2xl hover:bg-blue-700 transition-all shadow-2xl shadow-primary/40 active:scale-95"
+                >
+                  Join Now
+                </motion.button>
+              </Link>
+              <Link to="/business" target="_blank" rel="noopener noreferrer">
+                <motion.button 
+                  whileHover={{ backgroundColor: "rgba(255,255,255,0.2)" }}
+                  className="bg-white/10 backdrop-blur-md text-white border border-white/10 font-bold px-10 py-5 rounded-2xl transition-all"
+                >
+                  Learn More
+                </motion.button>
+              </Link>
             </div>
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9, rotate: 5 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="hidden lg:block relative"
+            className="relative max-w-sm mx-auto lg:max-w-none w-full"
           >
              <div className="aspect-square rounded-[2rem] overflow-hidden border-8 border-white/5 shadow-2xl">
                 <img 

@@ -47,6 +47,9 @@ const faqs = [
 ];
 
 const FAQ = () => {
+  React.useEffect(() => {
+    document.title = "Frequently Asked Questions | TrimFlow";
+  }, []);
   const [activeCategory, setActiveCategory] = useState("General");
   const [openIndex, setOpenIndex] = useState(null);
 

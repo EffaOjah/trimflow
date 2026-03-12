@@ -7,6 +7,9 @@ import CustomerReviews from '../components/CustomerReviews'
 import AreYouABarber from '../components/AreYouABarber'
 
 const Marketplace = () => {
+  React.useEffect(() => {
+    document.title = "TrimFlow - Discover Top Barbers in Nigeria";
+  }, []);
   return (
     <>
       <main>

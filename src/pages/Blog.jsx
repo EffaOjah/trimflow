@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Blog = () => {
+  React.useEffect(() => {
+    document.title = "Grooming Tips & Community Stories | TrimFlow Blog";
+  }, []);
   const [activeCategory, setActiveCategory] = useState("All");
 
   const categories = ["All", "Grooming Tips", "Style Trends", "Community", "Business"];
