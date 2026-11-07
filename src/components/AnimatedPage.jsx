@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 const pageVariants = {
   initial: {
     opacity: 0,
-    y: 20,
+    y: 8,
   },
   in: {
     opacity: 1,
@@ -12,14 +12,14 @@ const pageVariants = {
   },
   out: {
     opacity: 0,
-    y: -20,
+    y: -6,
   },
 };
 
 const pageTransition = {
   type: 'tween',
-  ease: 'anticipate',
-  duration: 0.5,
+  ease: [0.16, 1, 0.3, 1], // modern easeOutExpo curve
+  duration: 0.28,
 };
 
 const AnimatedPage = ({ children }) => {
@@ -30,7 +30,7 @@ const AnimatedPage = ({ children }) => {
       exit="out"
       variants={pageVariants}
       transition={pageTransition}
-      className="w-full"
+      className="w-full flex-1 flex flex-col"
     >
       {children}
     </motion.div>

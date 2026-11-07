@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import DashboardSidebar from '../components/DashboardSidebar';
 
 const initialServices = [
@@ -48,10 +49,10 @@ const BarberServices = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F7F9FC]">
+    <div className="flex flex-col lg:flex-row min-h-screen bg-[#F7F9FC] font-sans text-navy">
       <DashboardSidebar />
       
-      <main className="flex-1 p-6 sm:p-10 overflow-y-auto">
+      <main className="flex-1 p-4 sm:p-6 lg:p-10 overflow-y-auto">
         {/* Header */}
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
@@ -80,9 +81,13 @@ const BarberServices = () => {
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service) => (
-            <div
+          {services.map((service, idx) => (
+            <motion.div
               key={service.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.06 }}
+              whileHover={{ y: -3 }}
               className={`bg-white rounded-2xl p-6 border transition-all shadow-subtle hover:shadow-card flex flex-col justify-between ${
                 service.active ? 'border-[#E5EAF2]' : 'border-slate-200 opacity-60'
               }`}
@@ -132,12 +137,14 @@ const BarberServices = () => {
                   </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
 
           {/* Add Placeholder Card */}
-          <button
+          <motion.button
             onClick={() => setShowAddModal(true)}
+            whileHover={{ scale: 1.02, y: -2 }}
+            transition={{ duration: 0.2 }}
             className="border-2 border-dashed border-[#E5EAF2] hover:border-primary/40 bg-white/40 hover:bg-white rounded-2xl p-8 flex flex-col items-center justify-center gap-3 transition-all group min-h-[200px]"
           >
             <div className="size-12 rounded-xl bg-[#EFF5FF] text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
@@ -147,7 +154,7 @@ const BarberServices = () => {
               <span className="font-bold text-sm text-navy block font-heading">Add a service</span>
               <span className="text-xs text-slate-500">Define custom pricing and duration</span>
             </div>
-          </button>
+          </motion.button>
         </div>
 
         {/* Add Service Modal */}
