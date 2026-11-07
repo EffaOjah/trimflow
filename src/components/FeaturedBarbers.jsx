@@ -3,65 +3,127 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const barbers = [
-  { id: 1, name: "Elite Cuts Lagos", location: "Ikeja, Lagos • 4.2km away", price: "₦4,500", rating: "4.9", image: "/images/barber-featured-1.jpg" },
-  { id: 2, name: "The Classic Groom", location: "Lekki Phase 1, Lagos", price: "₦6,000", rating: "4.8", image: "/images/barber-featured-2.jpg" },
-  { id: 3, name: "Sharp Edge Studio", location: "Wuse II, Abuja", price: "₦5,500", rating: "4.7", image: "/images/featured-barber-3.jpg" },
-  { id: 4, name: "Legendary Fades", location: "Surulere, Lagos", price: "₦3,500", rating: "4.9", image: "/images/featured-barber-4.png" },
+  {
+    id: 1,
+    name: "Elite Cuts Lagos",
+    location: "Ikeja, Lagos",
+    distance: "1.2 km away",
+    price: "₦4,500",
+    rating: "4.9",
+    reviewsCount: 148,
+    image: "/images/barber-featured-1.jpg"
+  },
+  {
+    id: 2,
+    name: "The Classic Groom",
+    location: "Lekki Phase 1, Lagos",
+    distance: "3.5 km away",
+    price: "₦6,000",
+    rating: "4.8",
+    reviewsCount: 96,
+    image: "/images/barber-featured-2.jpg"
+  },
+  {
+    id: 3,
+    name: "Sharp Edge Studio",
+    location: "Wuse II, Abuja",
+    distance: "0.8 km away",
+    price: "₦5,500",
+    rating: "4.7",
+    reviewsCount: 112,
+    image: "/images/featured-barber-3.jpg"
+  },
+  {
+    id: 4,
+    name: "Legendary Fades",
+    location: "Surulere, Lagos",
+    distance: "2.1 km away",
+    price: "₦3,500",
+    rating: "4.9",
+    reviewsCount: 204,
+    image: "/images/featured-barber-4.png"
+  },
 ];
 
 const FeaturedBarbers = () => {
   return (
-    <section className="w-full py-24 bg-white border-y border-slate-100/50">
+    <section className="w-full py-16 sm:py-20 bg-white border-b border-[#E5EAF2]">
       <div className="mx-auto max-w-7xl px-6">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="flex flex-col md:flex-row items-center md:items-end justify-between mb-16 gap-6 text-center md:text-left"
-        >
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
           <div>
-            <span className="text-primary text-[10px] font-bold uppercase tracking-[0.3em] mb-4 block">Top Performers</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">Featured Barbers</h2>
-            <p className="text-slate-500 font-medium">Hand-picked premium shops for the ultimate grooming experience.</p>
+            <span className="text-primary text-xs font-semibold tracking-wider uppercase mb-2 block">
+              Top Rated
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight font-heading">
+              Featured barbershops
+            </h2>
+            <p className="text-slate-600 mt-2 text-base">
+              Verified grooming professionals known for consistency, hygiene, and craft.
+            </p>
           </div>
-          <Link className="text-primary font-bold uppercase text-xs tracking-widest flex items-center gap-2 hover:translate-x-1 transition-transform mb-2" to="/explore">
-            View all
-            <span className="material-symbols-outlined">arrow_right_alt</span>
+          <Link
+            className="text-primary font-semibold text-sm flex items-center gap-1.5 hover:text-[#1048bc] transition-colors"
+            to="/explore"
+          >
+            <span>View all shops</span>
+            <span className="material-symbols-outlined text-base">arrow_forward</span>
           </Link>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {barbers.map((barber, idx) => (
             <motion.div
               key={barber.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.5 }}
+              transition={{ delay: idx * 0.08, duration: 0.4 }}
             >
-              <Link className="group cursor-pointer block" to={`/barber/${barber.id}`}>
-                <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden mb-6 bg-slate-100 shadow-sm border border-slate-100">
-                  <motion.img
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.7 }}
-                    className="w-full h-full object-cover"
+              <Link
+                className="group flex flex-col h-full bg-white rounded-2xl border border-[#E5EAF2] hover:border-primary/40 hover:shadow-card transition-all duration-300 overflow-hidden"
+                to={`/barber/${barber.id}`}
+              >
+                {/* Shop Image */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                  <img
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     alt={barber.name}
                     src={barber.image}
                   />
-                  <div className="absolute top-4 right-4 bg-white/95 backdrop-blur px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xl shadow-black/5 border border-white">
-                    <span className="material-symbols-outlined text-yellow-500 text-sm fill-1" style={{ fontVariationSettings: '"FILL" 1' }}>star</span>
-                    <span className="text-xs font-bold text-slate-900">{barber.rating}</span>
+                  <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm border border-white">
+                    <span
+                      className="material-symbols-outlined text-amber-500 text-sm"
+                      style={{ fontVariationSettings: '"FILL" 1' }}
+                    >
+                      star
+                    </span>
+                    <span className="text-xs font-bold text-navy">{barber.rating}</span>
+                    <span className="text-[11px] text-slate-400">({barber.reviewsCount})</span>
                   </div>
                 </div>
-                <h3 className="font-bold text-xl text-slate-900 mb-2 group-hover:text-primary transition-colors tracking-tight">
-                  {barber.name}
-                </h3>
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">{barber.location}</p>
-                <div className="flex items-center justify-between pt-4 border-t border-slate-50">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                    From <span className="text-lg text-slate-900 ml-1">{barber.price}</span>
-                  </span>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary group-hover:underline">Book Now</span>
+
+                {/* Card Content */}
+                <div className="p-4 sm:p-5 flex flex-col flex-1">
+                  <h3 className="font-bold text-lg text-navy mb-1 group-hover:text-primary transition-colors font-heading">
+                    {barber.name}
+                  </h3>
+                  <div className="flex items-center gap-1 text-xs text-slate-500 mb-4">
+                    <span className="material-symbols-outlined text-sm text-slate-400">location_on</span>
+                    <span className="truncate">{barber.location}</span>
+                    <span className="text-slate-300">•</span>
+                    <span className="text-slate-400 whitespace-nowrap">{barber.distance}</span>
+                  </div>
+
+                  <div className="mt-auto pt-3 border-t border-[#E5EAF2] flex items-center justify-between">
+                    <div>
+                      <span className="text-[11px] font-medium text-slate-400 block">Starting from</span>
+                      <span className="text-base font-bold text-navy tracking-tight">{barber.price}</span>
+                    </div>
+                    <span className="text-xs font-semibold text-primary group-hover:underline flex items-center gap-0.5">
+                      View shop
+                      <span className="material-symbols-outlined text-sm">chevron_right</span>
+                    </span>
+                  </div>
                 </div>
               </Link>
             </motion.div>

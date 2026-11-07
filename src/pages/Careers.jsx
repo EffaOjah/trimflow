@@ -2,7 +2,7 @@ import React from 'react';
 
 const Careers = () => {
   React.useEffect(() => {
-    document.title = "Join the Team | Careers at TrimFlow";
+    document.title = "Join the Team | Careers at Kuttly";
   }, []);
   const benefits = [
     {
@@ -71,7 +71,7 @@ const Careers = () => {
             Shape the future of <span className="text-primary">grooming</span>
           </h1>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            At TrimFlow, we're building more than just an app. We're building a community of 
+            At Kuttly, we're building more than just an app. We're building a community of 
             talented individuals dedicated to empowering barbers and delighting clients across Africa.
           </p>
         </div>
@@ -80,7 +80,7 @@ const Careers = () => {
       {/* Culture/Benefits Section */}
       <section className="py-24 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4 tracking-tight">Why join TrimFlow?</h2>
+          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4 tracking-tight">Why join Kuttly?</h2>
           <p className="text-slate-600 font-medium max-w-2xl mx-auto">
             We believe in empowering our team as much as we empower our users.
           </p>
@@ -143,10 +143,10 @@ const Careers = () => {
             <h3 className="text-xl font-bold text-slate-900 mb-4">Don't see a perfect fit?</h3>
             <p className="text-slate-600 font-medium mb-8">
               We're always open to meeting extraordinary talent. Send your CV and a 
-              short intro to <span className="text-primary font-bold">careers@trimflow.com</span>
+              short intro to <span className="text-primary font-bold">careers@kuttly.com</span>
             </p>
             <a 
-              href="mailto:careers@trimflow.com"
+              href="mailto:careers@kuttly.com"
               className="inline-flex items-center gap-2 bg-slate-900 text-white font-bold px-8 py-4 rounded-xl hover:bg-slate-800 transition-all"
             >
               Get in touch

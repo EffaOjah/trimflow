@@ -2,7 +2,7 @@ import React from 'react';
 
 const About = () => {
   React.useEffect(() => {
-    document.title = "About TrimFlow - Redefining Grooming in Nigeria";
+    document.title = "About Kuttly - Redefining Grooming in Nigeria";
   }, []);
   return (
     <div className="bg-[#fafbff]">
@@ -21,7 +21,7 @@ const About = () => {
             Redefining Grooming <br /> <span className="text-primary">In Nigeria</span>
           </h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            TrimFlow is on a mission to build the digital infrastructure for the African grooming industry, 
+            Kuttly is on a mission to build the digital infrastructure for the African grooming industry, 
             connecting talented barbers with style-conscious clients through transparency and convenience.
           </p>
         </div>
@@ -47,7 +47,7 @@ const About = () => {
             <h2 className="text-4xl font-bold text-slate-900 mb-8 tracking-tight">Our Story</h2>
             <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
               <p>
-                TrimFlow started in a local barbershop in Calabar, where we realized that finding a 
+                Kuttly started in a local barbershop in Calabar, where we realized that finding a 
                 consistent, high-quality barber and booking a slot was far more difficult than it should be.
               </p>
               <p>
@@ -55,7 +55,7 @@ const About = () => {
                 while clients spent hours waiting in shops without knowing if they'd get the cut they envisioned.
               </p>
               <p>
-                Today, TrimFlow is more than just a booking app. It's a community where Nigerian barbers 
+                Today, Kuttly is more than just a booking app. It's a community where Nigerian barbers 
                 can showcase their craft, build professional portfolios, and manage their business 
                 with world-class tools.
               </p>
@@ -128,7 +128,7 @@ const About = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-slate-900 mb-4 tracking-tight">Meet the Team</h2>
-            <p className="text-slate-500 font-medium">The passionate individuals behind TrimFlow.</p>
+            <p className="text-slate-500 font-medium">The passionate individuals behind Kuttly.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {[

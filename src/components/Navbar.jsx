@@ -1,50 +1,75 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  const navLinks = [
+    { name: 'Home', path: '/' },
+    { name: 'Explore', path: '/explore' },
+    { name: 'About', path: '/about' },
+    { name: 'Blog', path: '/blog' },
+    { name: 'FAQ', path: '/faq' },
+  ];
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-slate-100 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between lg:grid lg:grid-cols-3 px-6 py-4">
-          {/* Left: Logo */}
+      <header className="sticky top-0 z-50 w-full border-b border-[#E5EAF2] bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          {/* Left: Brand Wordmark */}
           <div className="flex items-center">
             <Link className="flex items-center gap-2 text-primary group" to="/">
-              <span className="material-symbols-outlined text-3xl font-bold transform group-hover:rotate-12 transition-transform">content_cut</span>
-              <span className="text-xl font-bold tracking-tighter text-slate-900">TrimFlow</span>
+              <span className="material-symbols-outlined text-2xl font-bold transition-transform group-hover:rotate-12 text-primary">
+                content_cut
+              </span>
+              <span className="text-2xl font-bold tracking-tight text-navy">
+                Kuttly
+              </span>
             </Link>
           </div>
 
-          {/* Center: Navigation - only show on desktop */}
-          <nav className="hidden lg:flex items-center justify-center gap-10">
-            <Link className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-700 hover:text-primary transition-colors" to="/">Home</Link>
-            <Link className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-700 hover:text-primary transition-colors" to="/explore">Explore</Link>
-            <Link className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-700 hover:text-primary transition-colors" to="/about">About</Link>
-            <Link className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-700 hover:text-primary transition-colors" to="/blog">Blog</Link>
-            <Link className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-700 hover:text-primary transition-colors" to="/faq">FAQ</Link>
+          {/* Center: Navigation - desktop */}
+          <nav className="hidden lg:flex items-center justify-center gap-8">
+            {navLinks.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className={`text-[14px] font-medium transition-colors ${
+                    isActive
+                      ? 'text-primary font-semibold'
+                      : 'text-slate-600 hover:text-navy'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right: Actions */}
-          <div className="flex items-center justify-end gap-4">
-            <div className="hidden lg:flex items-center gap-4">
-              <button className="text-[11px] font-bold uppercase tracking-widest text-slate-900 px-5 py-2.5 rounded-xl hover:bg-slate-50 transition-colors">
-                Sign In
+          <div className="flex items-center justify-end gap-3">
+            <div className="hidden lg:flex items-center gap-3">
+              <button className="text-[14px] font-medium text-slate-700 px-4 py-2 rounded-xl hover:bg-slate-50 transition-colors">
+                Sign in
               </button>
-              <Link to="/business" target="_blank" rel="noopener noreferrer">
-                <button className="bg-primary text-white text-[10px] font-bold uppercase tracking-[0.2em] px-8 py-3 rounded-xl hover:bg-blue-700 transition-all shadow-xl shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0">
+              <Link to="/business">
+                <button className="bg-primary hover:bg-[#1048bc] text-white text-[14px] font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm hover:shadow hover:-translate-y-0.5 active:translate-y-0">
                   List your business
                 </button>
               </Link>
             </div>
-            
-            {/* Hamburger Menu Button */}
-            <button 
-              className="lg:hidden p-2 text-slate-900 hover:bg-slate-50 rounded-lg transition-colors"
+
+            {/* Mobile Menu Button */}
+            <button
+              aria-label="Toggle menu"
+              className="lg:hidden p-2 text-navy hover:bg-slate-50 rounded-xl transition-colors border border-transparent hover:border-slate-200"
               onClick={() => setIsOpen(true)}
             >
-              <span className="material-symbols-outlined text-3xl">menu</span>
+              <span className="material-symbols-outlined text-2xl">menu</span>
             </button>
           </div>
         </div>
@@ -53,70 +78,71 @@ const Navbar = () => {
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="lg:hidden fixed inset-0 z-[999] bg-white"
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="lg:hidden fixed inset-0 z-[999] bg-navy/40 backdrop-blur-sm"
           >
-            <div className="flex flex-col h-full bg-white">
-              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-                <Link className="flex items-center gap-2 text-primary group" to="/" onClick={() => setIsOpen(false)}>
-                  <span className="material-symbols-outlined text-3xl font-bold">content_cut</span>
-                  <span className="text-xl font-bold tracking-tighter text-slate-900">TrimFlow</span>
-                </Link>
-                <button 
-                  className="p-2 text-slate-900 hover:bg-slate-100 rounded-xl transition-colors bg-slate-50"
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white shadow-2xl flex flex-col h-full"
+            >
+              <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5EAF2]">
+                <Link
+                  className="flex items-center gap-2 text-primary"
+                  to="/"
                   onClick={() => setIsOpen(false)}
                 >
-                  <span className="material-symbols-outlined text-3xl font-bold">close</span>
+                  <span className="material-symbols-outlined text-2xl font-bold">content_cut</span>
+                  <span className="text-xl font-bold tracking-tight text-navy">Kuttly</span>
+                </Link>
+                <button
+                  aria-label="Close menu"
+                  className="p-2 text-slate-600 hover:text-navy hover:bg-slate-100 rounded-xl transition-colors"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <span className="material-symbols-outlined text-2xl">close</span>
                 </button>
               </div>
 
-              <div className="flex flex-col h-full px-6 py-12 bg-white overflow-y-auto">
-                <nav className="flex flex-col gap-8 mb-12">
-                {[
-                  { name: 'Home', path: '/' },
-                  { name: 'Explore', path: '/explore' },
-                  { name: 'About', path: '/about' },
-                  { name: 'Blog', path: '/blog' },
-                  { name: 'FAQ', path: '/faq' }
-                ].map((item, idx) => (
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.1 + 0.2 }}
-                    key={item.name}
-                  >
-                    <Link 
-                      className="text-2xl font-bold text-slate-900 hover:text-primary transition-colors" 
+              <div className="flex flex-col flex-1 px-6 py-8 overflow-y-auto">
+                <nav className="flex flex-col gap-5 mb-8">
+                  {navLinks.map((item) => (
+                    <Link
+                      key={item.name}
                       to={item.path}
                       onClick={() => setIsOpen(false)}
+                      className={`text-lg font-semibold transition-colors py-1 ${
+                        location.pathname === item.path
+                          ? 'text-primary'
+                          : 'text-slate-800 hover:text-primary'
+                      }`}
                     >
                       {item.name}
                     </Link>
-                  </motion.div>
-                ))}
-              </nav>
-                
-                <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6 }}
-                  className="mt-auto space-y-4 pb-12"
-                >
-                  <button className="w-full text-center font-bold text-slate-900 py-5 rounded-2xl hover:bg-slate-50 transition-colors border-2 border-slate-100">
-                    Sign In
+                  ))}
+                </nav>
+
+                <div className="mt-auto space-y-3 pt-6 border-t border-[#E5EAF2]">
+                  <button className="w-full text-center font-medium text-slate-800 py-3 rounded-xl hover:bg-slate-50 transition-colors border border-[#E5EAF2]">
+                    Sign in
                   </button>
-                  <Link to="/business" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)}>
-                    <button className="w-full bg-primary text-white font-bold py-5 rounded-2xl shadow-2xl shadow-primary/30 active:scale-95 transition-all text-lg">
+                  <Link
+                    to="/business"
+                    onClick={() => setIsOpen(false)}
+                    className="block"
+                  >
+                    <button className="w-full bg-primary hover:bg-[#1048bc] text-white font-semibold py-3.5 rounded-xl shadow-md transition-all text-center">
                       List your business
                     </button>
                   </Link>
-                </motion.div>
+                </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 
 const Contact = () => {
+  React.useEffect(() => {
+    document.title = "Contact Us | Kuttly";
+  }, []);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -65,13 +68,13 @@ const Contact = () => {
                   { 
                     icon: "mail", 
                     title: "Email Us", 
-                    content: "hello@trimflow.com",
+                    content: "hello@kuttly.com",
                     sub: "Support - 24/7"
                   },
                   { 
                     icon: "call", 
                     title: "Call/WhatsApp", 
-                    content: "+234 800 TRIM FLOW",
+                    content: "+234 800 KUTTLY",
                     sub: "Mon-Fri, 9am - 5pm"
                   },
                 ].map((item, i) => (

@@ -7,18 +7,47 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#1e3a8a", // Deeper, more mature Navy/Indigo blue (Tailwind blue-900)
-        "background-light": "#f6f6f8",
-        "background-dark": "#101622",
+        primary: {
+          DEFAULT: "#155EEF", // Primary blue
+          hover: "#1048bc",
+          light: "#EFF5FF",  // Light blue
+        },
+        navy: {
+          DEFAULT: "#111B35", // Deep navy
+          dark: "#0b1224",
+          light: "#1c294d",
+        },
+        surface: {
+          DEFAULT: "#FFFFFF",
+          tint: "#F7F9FC",   // Page tint
+        },
+        content: {
+          main: "#17213B",   // Main text
+          muted: "#64748B",  // Muted text
+        },
+        border: {
+          DEFAULT: "#E5EAF2", // Borders
+          subtle: "#F1F4F9",
+        },
+        // Keep compatibility aliases
+        "background-light": "#F7F9FC",
+        "background-dark": "#111B35",
       },
       fontFamily: {
-        display: ["Montserrat", "sans-serif"],
+        heading: ["Manrope", "sans-serif"],
+        sans: ["Inter", "sans-serif"],
+        display: ["Manrope", "sans-serif"],
       },
       borderRadius: {
-        'button': '0.75rem',
+        'btn': '0.75rem',    // 10-12px
+        'card': '1rem',      // 14-16px
+        'card-lg': '1.125rem', // 18px
       },
       boxShadow: {
-        'premium': '0 10px 30px -10px rgba(0, 0, 0, 0.1)',
+        'subtle': '0 1px 3px 0 rgba(17, 27, 53, 0.04), 0 1px 2px -1px rgba(17, 27, 53, 0.04)',
+        'card': '0 4px 20px -2px rgba(17, 27, 53, 0.05)',
+        'premium': '0 12px 32px -4px rgba(17, 27, 53, 0.08)',
+        'elevated': '0 20px 40px -8px rgba(21, 94, 239, 0.15)',
       }
     },
   },

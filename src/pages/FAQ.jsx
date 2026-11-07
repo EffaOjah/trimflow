@@ -5,11 +5,11 @@ const faqs = [
     category: "General",
     questions: [
       {
-        q: "What is TrimFlow?",
-        a: "TrimFlow is Nigeria's leading marketplace for barbers and grooming services. We connect clients with top-rated barbershops, making it easy to discover styles, compare prices, and book appointments online."
+        q: "What is Kuttly?",
+        a: "Kuttly is Nigeria's leading marketplace for barbers and grooming services. We connect clients with top-rated barbershops, making it easy to discover styles, compare prices, and book appointments online."
       },
       {
-        q: "Is TrimFlow available in my city?",
+        q: "Is Kuttly available in my city?",
         a: "We are currently active in Lagos, Abuja, and Port Harcourt, with plans to expand to more Nigerian cities soon. Check our explore page to see barbers near you."
       }
     ]
@@ -35,12 +35,12 @@ const faqs = [
     category: "For Barbers",
     questions: [
       {
-        q: "How do I list my shop on TrimFlow?",
+        q: "How do I list my shop on Kuttly?",
         a: "Click on 'List your business' in the navigation bar, create an account, and follow the steps to set up your shop profile, services, and availability. We'll review your application within 24 hours."
       },
       {
         q: "What are the fees for barbers?",
-        a: "TrimFlow operates on a simple subscription model with no hidden commission on your bookings. This ensures you keep 100% of what you earn from your clients."
+        a: "Kuttly operates on a simple subscription model with no hidden commission on your bookings. This ensures you keep 100% of what you earn from your clients."
       }
     ]
   }
@@ -48,7 +48,7 @@ const faqs = [
 
 const FAQ = () => {
   React.useEffect(() => {
-    document.title = "Frequently Asked Questions | TrimFlow";
+    document.title = "Frequently Asked Questions | Kuttly";
   }, []);
   const [activeCategory, setActiveCategory] = useState("General");
   const [openIndex, setOpenIndex] = useState(null);

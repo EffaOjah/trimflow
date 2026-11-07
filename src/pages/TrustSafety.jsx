@@ -1,11 +1,14 @@
 import React from 'react';
 
 const TrustSafety = () => {
+  React.useEffect(() => {
+    document.title = "Trust & Safety | Kuttly";
+  }, []);
   const pillars = [
     {
       icon: "verified_user",
       title: "Barber Verification",
-      description: "Every barber on TrimFlow undergoes a multi-step verification process, including identity checks and shop quality assessments to ensure you're in professional hands."
+      description: "Every barber on Kuttly undergoes a multi-step verification process, including identity checks and shop quality assessments to ensure you're in professional hands."
     },
     {
       icon: "payments",
@@ -38,7 +41,7 @@ const TrustSafety = () => {
             Our Commitment
           </span>
           <h1 className="text-4xl lg:text-6xl font-bold tracking-tight mb-8">
-            Trust & <span className="text-primary">Safety</span> at TrimFlow
+            Trust & <span className="text-primary">Safety</span> at Kuttly
           </h1>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
             Building the most reliable grooming marketplace in Nigeria starts with 

@@ -47,6 +47,9 @@ function AnimatedRoutes() {
         <Route path="/dashboard" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
         <Route path="/dashboard/services" element={<AnimatedPage><BarberServices /></AnimatedPage>} />
         <Route path="/dashboard/appointments" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
+        <Route path="/dashboard/customers" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
+        <Route path="/dashboard/payments" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
+        <Route path="/dashboard/settings" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
       </Routes>
     </AnimatePresence>
   );

@@ -1,28 +1,31 @@
 import React from 'react';
 
 const TermsOfService = () => {
+  React.useEffect(() => {
+    document.title = "Terms of Service | Kuttly";
+  }, []);
   const lastUpdated = "March 11, 2026";
 
   const sections = [
     {
       id: "intro",
       title: "1. Introduction",
-      content: "Welcome to TrimFlow. These Terms of Service govern your use of our platform, including our website and mobile applications. By accessing or using TrimFlow, you agree to be bound by these terms. If you do not agree, please do not use our services."
+      content: "Welcome to Kuttly. These Terms of Service govern your use of our platform, including our website and mobile applications. By accessing or using Kuttly, you agree to be bound by these terms. If you do not agree, please do not use our services."
     },
     {
       id: "accounts",
       title: "2. User Accounts",
-      content: "To use certain features of TrimFlow, you must register for an account. You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You must provide accurate and complete information during registration."
+      content: "To use certain features of Kuttly, you must register for an account. You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You must provide accurate and complete information during registration."
     },
     {
       id: "booking",
       title: "3. Booking and Appointments",
-      content: "TrimFlow provides a platform for clients to book appointments with barbers. We do not provide grooming services ourselves. Barbers are independent professionals responsible for their own services, pricing, and availability. Clients agree to honor their bookings or provide timely cancellation as per the barber's specific policy."
+      content: "Kuttly provides a platform for clients to book appointments with barbers. We do not provide grooming services ourselves. Barbers are independent professionals responsible for their own services, pricing, and availability. Clients agree to honor their bookings or provide timely cancellation as per the barber's specific policy."
     },
     {
       id: "payments",
       title: "4. Payments and Fees",
-      content: "Payments for services may be handled through our third-party payment processors (e.g., Paystack). By using these services, you agree to the terms of the respective payment processor. TrimFlow may charge subscription fees to barbers as outlined in their specific plan agreement."
+      content: "Payments for services may be handled through our third-party payment processors (e.g., Paystack). By using these services, you agree to the terms of the respective payment processor. Kuttly may charge subscription fees to barbers as outlined in their specific plan agreement."
     },
     {
       id: "conduct",
@@ -32,7 +35,7 @@ const TermsOfService = () => {
     {
       id: "liability",
       title: "6. Limitation of Liability",
-      content: "To the maximum extent permitted by Nigerian law, TrimFlow shall not be liable for any indirect, incidental, or consequential damages arising out of your use of the platform or the services provided by barbers found through our marketplace."
+      content: "To the maximum extent permitted by Nigerian law, Kuttly shall not be liable for any indirect, incidental, or consequential damages arising out of your use of the platform or the services provided by barbers found through our marketplace."
     }
   ];
 
@@ -86,7 +89,7 @@ const TermsOfService = () => {
                     Quick Summary
                   </h3>
                   <p className="text-slate-600 font-medium leading-relaxed">
-                    By using TrimFlow, you're agreeing to our rules for booking, payments, and professional conduct. 
+                    By using Kuttly, you're agreeing to our rules for booking, payments, and professional conduct. 
                     We connect you with barbers but aren't responsible for the haircut itself. 
                     Think of us as the digital bridge between style and talent.
                   </p>

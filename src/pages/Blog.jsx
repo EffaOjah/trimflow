@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const Blog = () => {
   React.useEffect(() => {
-    document.title = "Grooming Tips & Community Stories | TrimFlow Blog";
+    document.title = "Grooming Tips & Community Stories | Kuttly Blog";
   }, []);
   const [activeCategory, setActiveCategory] = useState("All");
 
@@ -34,7 +34,7 @@ const Blog = () => {
     {
       id: 3,
       category: "Community",
-      title: "How TrimFlow is Empowering Local Barbershops",
+      title: "How Kuttly is Empowering Local Barbershops",
       excerpt: "We sat down with shop owners in Calabar and Port Harcourt to discuss how digital booking is changing their daily operations.",
       image: "/images/download (4).jpeg",
       author: "Amaka Peters",
@@ -47,7 +47,7 @@ const Blog = () => {
       title: "Maximizing Your Bookings During Festive Seasons",
       excerpt: "The holidays are the busiest time for barbers. Learn how to manage your schedule and keep your clients happy.",
       image: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop",
-      author: "TrimFlow Team",
+      author: "Kuttly Team",
       date: "Mar 02, 2026",
       readTime: "7 min read"
     }

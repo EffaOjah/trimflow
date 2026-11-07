@@ -6,13 +6,12 @@ import BarberFooter from '../components/BarberFooter';
 
 const BarberLanding = () => {
   const { hash } = useLocation();
-  const [activeTab, setActiveTab] = useState('All Styles');
   const [showModal, setShowModal] = useState(false);
   const [formStep, setFormStep] = useState('form'); // 'form' or 'success'
 
   // Handle hash scroll on mount or hash change
   React.useEffect(() => {
-    document.title = "TrimFlow Pro - Scale Your Barbering Business";
+    document.title = "Kuttly Business - Scale Your Barbering Business";
     if (hash) {
       const id = hash.replace('#', '');
       const element = document.getElementById(id);
@@ -31,10 +30,6 @@ const BarberLanding = () => {
     { title: 'Beard Sculpting', author: 'The Sharp One', category: 'Beard Trim', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB_1Lvj6wWaTlUOnJaZH5ABo8132WAH0PP82wF7RtxJNI5AIVyLgdkUG70AG2eEUvld9dAbU6QYZnghgf3XYWmHvfx3Y7Pyv9-fL34iHDLIfrF3Jh-XmOLuSVan0cRPVYTiwFj1eJRx5yfT6C2-C1tS3QEF7qkWcSiXGlzwX3a7bFEswX1J-YFdASvLOt03vNuXz8bCKR0DoTW876oXsuf3Q3rJraFEjFxvwAMvAEviSHWIAanStzUuURRQCXV3IHeMtFza_oVRqR2a' },
     { title: 'Burst Fade', author: 'King\'s Palace', category: 'Fades', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBZET7y6rd8q3GlkQ5tJZowN6nHf0Onh3YeTf3dYNi7HuPrKJ9Cmdo2ibFfc_sz9A6qCc0XadrwdlcZJxbiEJVpoCC4ACuu8zXuqpXspvY6hu7Ig06GkcA5LS5ZEexrG3kevpuGJoH2S_4QwdzOff-YE_ANBm-Izaq0-4o50kLWDWeKsD52uOCTQLe292Nan1bc5xCsS5h82HMqKpp4M-EYiosFNvefMr6BJnFPOWhbH7WAnlmaVjnrQlb6sJC4wigQwWQBqYBxhiJs' }
   ];
-
-  const filteredPortfolio = activeTab === 'All Styles' 
-    ? portfolioStyles 
-    : portfolioStyles.filter(item => item.category === activeTab);
 
   return (
     <div className="bg-[#fafbff] min-h-screen font-display text-slate-900">
@@ -207,7 +202,7 @@ const BarberLanding = () => {
       <section id="showcase" className="py-32 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 mb-20 flex flex-col md:flex-row md:items-end justify-between gap-10">
           <div className="max-w-2xl">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tighter mb-4">The TrimFlow Hall of Fame</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tighter mb-4">The Kuttly Hall of Fame</h2>
             <p className="text-lg text-slate-500 font-medium italic">Witness the elite standard of grooming powered by our platform. These aren't just cuts; they're empires in the making.</p>
           </div>
           <motion.div
@@ -282,7 +277,7 @@ const BarberLanding = () => {
                       <div className="size-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center">
                         <span className="material-symbols-outlined text-lg">public</span>
                       </div>
-                      <span className="text-sm font-medium text-slate-300">trimflow.pro/oladimeji</span>
+                      <span className="text-sm font-medium text-slate-300">kuttly.com/oladimeji</span>
                     </div>
                   </div>
                   <button className="px-6 py-3 bg-white text-slate-900 rounded-xl font-bold text-xs uppercase tracking-widest transition-all hover:bg-primary hover:text-white mt-4">
@@ -396,7 +391,7 @@ const BarberLanding = () => {
                 <span className="bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Early Access</span>
               </div>
               <div className="mb-8">
-                <h3 className="text-xl font-bold text-white mb-2">TrimFlow Pro</h3>
+                <h3 className="text-xl font-bold text-white mb-2">Kuttly Pro</h3>
                 <p className="text-slate-400 text-sm font-medium">For growing shops</p>
               </div>
               <div className="mb-10 flex items-baseline gap-1">
@@ -473,14 +468,14 @@ const BarberLanding = () => {
           <div className="text-center mb-24 space-y-6">
             <h2 className="text-4xl md:text-6xl font-bold tracking-tighterer">Voices of the Craft</h2>
             <p className="text-slate-400 max-w-2xl mx-auto font-medium text-lg leading-relaxed">
-              Hear from barbers who transformed their business with TrimFlow.
+              Hear from barbers who transformed their business with Kuttly.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
              {[
-               { name: 'Chidi Okafor', role: 'Owner, Lagos Gents', text: "Since moving to TrimFlow, my booking efficiency improved by 40%. No more 'who is next' confusion in the shop. The clients love it!" },
-               { name: 'Femi Adebayo', role: 'Master Barber, Abuja', text: "The portfolio feature is a game changer. I've gained so many premium clients just by showcasing my work through my TrimFlow link." },
+               { name: 'Chidi Okafor', role: 'Owner, Lagos Gents', text: "Since moving to Kuttly, my booking efficiency improved by 40%. No more 'who is next' confusion in the shop. The clients love it!" },
+               { name: 'Femi Adebayo', role: 'Master Barber, Abuja', text: "The portfolio feature is a game changer. I've gained so many premium clients just by showcasing my work through my Kuttly link." },
                { name: 'Ibrahim Musa', role: 'Ibro\'s Cut, Port Harcourt', text: "Managing my schedule used to be a headache. Now, it's all automated. I focus 100% on the art of cutting hair while the app handles the rest." }
              ].map((voice, idx) => (
                <motion.div 
@@ -525,7 +520,7 @@ const BarberLanding = () => {
           
           <div className="relative z-10 max-w-2xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tighter leading-tight">Ready to scale your <br /> barbering career?</h2>
-            <p className="text-slate-400 text-lg mb-10 font-medium leading-relaxed">Join 1,000+ top Nigerian barbers using TrimFlow to dominate their local market.</p>
+            <p className="text-slate-400 text-lg mb-10 font-medium leading-relaxed">Join 1,000+ top Nigerian barbers using Kuttly to dominate their local market.</p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                <motion.button 
@@ -585,7 +580,7 @@ const BarberLanding = () => {
                         Elite Access
                       </div>
                       <h2 className="text-3xl font-bold text-slate-900 tracking-tighter">Join the Waitlist</h2>
-                      <p className="text-slate-500 font-medium mt-2">Become one of the first 1,000 master barbers to scale with TrimFlow Pro.</p>
+                      <p className="text-slate-500 font-medium mt-2">Become one of the first 1,000 master barbers to scale with Kuttly Business.</p>
                     </div>
 
                     <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setFormStep('success'); }}>

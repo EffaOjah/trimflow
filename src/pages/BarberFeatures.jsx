@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import BarberNavbar from '../components/BarberNavbar';
 import BarberFooter from '../components/BarberFooter';
@@ -8,7 +8,7 @@ const BarberFeatures = () => {
   const [formStep, setFormStep] = useState('form');
 
   useEffect(() => {
-    document.title = "TrimFlow Pro - Precision Tools for Master Barbers";
+    document.title = "Kuttly Business - Precision Tools for Master Barbers";
   }, []);
 
   const features = [
@@ -126,7 +126,7 @@ const BarberFeatures = () => {
         
         <div className="relative z-10 max-w-3xl mx-auto">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-8">Elevate Your Standard.</h2>
-          <p className="text-xl text-slate-400 font-medium mb-12">Join the elite network of Nigerian barbers scaling their business with TrimFlow Pro.</p>
+          <p className="text-xl text-slate-400 font-medium mb-12">Join the elite network of Nigerian barbers scaling their business with Kuttly Business.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 
               onClick={() => setShowModal(true)}
@@ -176,7 +176,7 @@ const BarberFeatures = () => {
                         Elite Access
                       </div>
                       <h2 className="text-3xl font-bold text-slate-900 tracking-tighter">Join the Waitlist</h2>
-                      <p className="text-slate-500 font-medium mt-2">Become one of the first 1,000 master barbers to scale with TrimFlow Pro.</p>
+                      <p className="text-slate-500 font-medium mt-2">Become one of the first 1,000 master barbers to scale with Kuttly Business.</p>
                     </div>
 
                     <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setFormStep('success'); }}>

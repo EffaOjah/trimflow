@@ -4,103 +4,73 @@ import { Link } from 'react-router-dom';
 
 const AreYouABarber = () => {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24 mb-20 relative">
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="relative overflow-hidden rounded-[2.5rem] bg-slate-900 p-12 lg:p-24 shadow-2xl shadow-slate-200"
-      >
-        {/* Decorative background blobs */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <motion.div 
-            animate={{ 
-              scale: [1, 1.2, 1],
-              rotate: [0, 5, 0]
-            }}
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-[20%] -right-[10%] w-[50%] h-[50%] bg-primary/20 rounded-full blur-[120px]"
-          ></motion.div>
-          <motion.div 
-            animate={{ 
-              scale: [1, 1.1, 1],
-              rotate: [0, -5, 0]
-            }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute top-[40%] -left-[10%] w-[40%] h-[40%] bg-blue-600/10 rounded-full blur-[100px]"
-          ></motion.div>
-        </div>
+    <section className="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+      <div className="relative overflow-hidden rounded-3xl bg-navy p-8 sm:p-12 lg:p-16 text-white shadow-premium">
+        {/* Subtle decorative glow */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none"></div>
 
-        <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center text-left">
+        <div className="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest mb-6 border border-primary/20">Partner Program</span>
-            <h2 className="text-4xl lg:text-7xl font-bold text-white leading-[1.1] mb-8 tracking-tight">
-              Are You a <br /><span className="text-primary">Barber?</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-5 rounded-full bg-white/10 text-primary-light border border-white/15 text-xs font-semibold">
+              <span className="material-symbols-outlined text-sm">storefront</span>
+              Kuttly for Business
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-5 font-heading text-white">
+              Own a barbershop or work as an independent barber?
             </h2>
-            <p className="text-slate-400 text-lg mb-10 leading-relaxed font-medium max-w-md">
-              Join Nigeria's fastest-growing barber marketplace. Manage your bookings and get discovered by thousands of clients.
+
+            <p className="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed max-w-lg">
+              Manage your bookings, showcase your portfolio to local clients, and fill empty chair slots without stress.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Link to="/business" target="_blank" rel="noopener noreferrer">
-                <motion.button 
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-primary text-white font-bold px-10 py-5 rounded-2xl hover:bg-blue-700 transition-all shadow-2xl shadow-primary/40 active:scale-95"
-                >
-                  Join Now
-                </motion.button>
+
+            <div className="flex flex-wrap gap-3.5">
+              <Link to="/business">
+                <button className="bg-primary hover:bg-[#1048bc] text-white font-semibold px-7 py-3.5 rounded-xl transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0 text-sm">
+                  List your business
+                </button>
               </Link>
-              <Link to="/business" target="_blank" rel="noopener noreferrer">
-                <motion.button 
-                  whileHover={{ backgroundColor: "rgba(255,255,255,0.2)" }}
-                  className="bg-white/10 backdrop-blur-md text-white border border-white/10 font-bold px-10 py-5 rounded-2xl transition-all"
-                >
-                  Learn More
-                </motion.button>
+              <Link to="/business/features">
+                <button className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl transition-all text-sm">
+                  Explore business tools
+                </button>
               </Link>
             </div>
           </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
+          {/* Right Visual Card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="relative max-w-sm mx-auto lg:max-w-none w-full"
+            transition={{ duration: 0.6 }}
+            className="relative"
           >
-             <div className="aspect-square rounded-[2rem] overflow-hidden border-8 border-white/5 shadow-2xl">
-                <img 
-                  src="/images/barber-black-2.png" 
-                  alt="Barber working" 
-                  className="w-full h-full object-cover"
-                />
-             </div>
-             <motion.div 
-               initial={{ opacity: 0, y: 20 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               viewport={{ once: true }}
-               transition={{ delay: 1, duration: 0.5 }}
-               className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-2xl scale-110 border border-slate-100"
-             >
-                <div className="flex items-center gap-3">
-                  <div className="size-10 bg-green-500 rounded-full flex items-center justify-center text-white">
-                    <span className="material-symbols-outlined">trending_up</span>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Growth</p>
-                    <p className="text-sm font-bold text-slate-900">+124% Reach</p>
-                  </div>
-                </div>
-             </motion.div>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white/10 shadow-2xl">
+              <img
+                src="/images/barber-black-2.png"
+                alt="Nigerian barber at work"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="absolute -bottom-4 -left-4 sm:bottom-4 sm:left-4 bg-white text-navy p-4 rounded-xl shadow-lg border border-[#E5EAF2] flex items-center gap-3">
+              <div className="size-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+                <span className="material-symbols-outlined text-xl">trending_up</span>
+              </div>
+              <div>
+                <p className="text-xs text-slate-500 font-medium">Monthly shop bookings</p>
+                <p className="text-sm font-bold text-navy">+40% average increase</p>
+              </div>
+            </div>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

@@ -1,6 +1,9 @@
 import React from 'react';
 
 const PrivacyPolicy = () => {
+  React.useEffect(() => {
+    document.title = "Privacy Policy | Kuttly";
+  }, []);
   const lastUpdated = "March 11, 2026";
 
   const sections = [
@@ -37,7 +40,7 @@ const PrivacyPolicy = () => {
     {
       id: "contact",
       title: "7. Contact Us",
-      content: "If you have any questions about this Privacy Policy, please contact us at privacy@trimflow.com or through our Contact page."
+      content: "If you have any questions about this Privacy Policy, please contact us at privacy@kuttly.com or through our Contact page."
     }
   ];
 
@@ -91,7 +94,7 @@ const PrivacyPolicy = () => {
                     Our Commitment
                   </h3>
                   <p className="text-slate-600 font-medium leading-relaxed">
-                    At TrimFlow, your privacy is a top priority. We are committed to transparency in how we 
+                    At Kuttly, your privacy is a top priority. We are committed to transparency in how we 
                     collect and handle your data, ensuring your grooming journey remains secure and trust-filled.
                   </p>
                 </div>
