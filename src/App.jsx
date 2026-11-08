@@ -6,8 +6,6 @@ import Footer from './components/Footer'
 import Marketplace from './pages/Marketplace'
 import BarberProfile from './pages/BarberProfile'
 import Explore from './pages/Explore'
-import BarberDashboard from './pages/BarberDashboard'
-import BarberServices from './pages/BarberServices'
 import About from './pages/About'
 import FAQ from './pages/FAQ'
 import Contact from './pages/Contact'
@@ -16,19 +14,20 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TrustSafety from './pages/TrustSafety'
 import Careers from './pages/Careers'
 import Blog from './pages/Blog'
-import BarberLanding from './pages/BarberLanding'
-import BarberFeatures from './pages/BarberFeatures'
+import Login from './pages/Login'
+import SignUp from './pages/SignUp'
+import ForgotPassword from './pages/ForgotPassword'
 import BackToTop from './components/BackToTop'
 import AnimatedPage from './components/AnimatedPage'
 import ScrollToTop from './components/ScrollToTop'
 
 function AnimatedRoutes() {
   const location = useLocation();
-  
+
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
-        {/* Main Public Routes */}
+        {/* Main Customer Marketplace Routes */}
         <Route path="/" element={<AnimatedPage><Navbar /><Marketplace /><Footer /></AnimatedPage>} />
         <Route path="/explore" element={<AnimatedPage><Navbar /><Explore /><Footer /></AnimatedPage>} />
         <Route path="/about" element={<AnimatedPage><Navbar /><About /><Footer /></AnimatedPage>} />
@@ -39,17 +38,17 @@ function AnimatedRoutes() {
         <Route path="/safety" element={<AnimatedPage><Navbar /><TrustSafety /><Footer /></AnimatedPage>} />
         <Route path="/careers" element={<AnimatedPage><Navbar /><Careers /><Footer /></AnimatedPage>} />
         <Route path="/blog" element={<AnimatedPage><Navbar /><Blog /><Footer /></AnimatedPage>} />
-        <Route path="/business" element={<AnimatedPage><BarberLanding /></AnimatedPage>} />
-        <Route path="/business/features" element={<AnimatedPage><BarberFeatures /></AnimatedPage>} />
         <Route path="/barber/:id" element={<AnimatedPage><Navbar /><BarberProfile /><Footer /></AnimatedPage>} />
-        
-        {/* Dashboard Routes (No main Navbar/Footer) */}
-        <Route path="/dashboard" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
-        <Route path="/dashboard/services" element={<AnimatedPage><BarberServices /></AnimatedPage>} />
-        <Route path="/dashboard/appointments" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
-        <Route path="/dashboard/customers" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
-        <Route path="/dashboard/payments" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
-        <Route path="/dashboard/settings" element={<AnimatedPage><BarberDashboard /></AnimatedPage>} />
+
+        {/* ── Centralized Authentication Routes ─────────────────────── */}
+        <Route path="/login" element={<AnimatedPage><Login /></AnimatedPage>} />
+        <Route path="/signup" element={<AnimatedPage><SignUp /></AnimatedPage>} />
+        <Route path="/forgot-password" element={<AnimatedPage><ForgotPassword /></AnimatedPage>} />
+
+        {/* Compatibility Aliases */}
+        <Route path="/business/login" element={<AnimatedPage><Login /></AnimatedPage>} />
+        <Route path="/business/signup" element={<AnimatedPage><SignUp /></AnimatedPage>} />
+        <Route path="/business/forgot-password" element={<AnimatedPage><ForgotPassword /></AnimatedPage>} />
       </Routes>
     </AnimatePresence>
   );

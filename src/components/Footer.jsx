@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
+  const businessUrl = import.meta.env.VITE_BUSINESS_URL || 'http://localhost:5174';
   const socialLinks = [
     {
       name: 'Facebook',
@@ -78,9 +79,9 @@ const Footer = () => {
             For Businesses
           </h4>
           <ul className="space-y-3 text-sm text-slate-400 font-medium">
-            <li><Link to="/business" className="hover:text-white transition-colors">Kuttly for Business</Link></li>
-            <li><Link to="/business/features" className="hover:text-white transition-colors">Features</Link></li>
-            <li><Link to="/dashboard" className="hover:text-white transition-colors">Business Dashboard</Link></li>
+            <li><a href={businessUrl} className="hover:text-white transition-colors">Kuttly for Business</a></li>
+            <li><a href={`${businessUrl}/features`} className="hover:text-white transition-colors">Features</a></li>
+            <li><a href={`${businessUrl}/dashboard`} className="hover:text-white transition-colors">Business Dashboard</a></li>
             <li><Link to="/careers" className="hover:text-white transition-colors">Careers</Link></li>
             <li><Link to="/contact" className="hover:text-white transition-colors">Contact us</Link></li>
           </ul>

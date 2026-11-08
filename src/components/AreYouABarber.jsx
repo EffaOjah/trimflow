@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 const AreYouABarber = () => {
+  const businessUrl = import.meta.env.VITE_BUSINESS_URL || 'http://localhost:5174';
   return (
     <section className="mx-auto max-w-7xl px-6 py-12 lg:py-16">
       <div className="relative overflow-hidden rounded-3xl bg-navy p-8 sm:p-12 lg:p-16 text-white shadow-premium">
@@ -30,16 +31,16 @@ const AreYouABarber = () => {
             </p>
 
             <div className="flex flex-wrap gap-3.5">
-              <Link to="/business">
+              <a href={businessUrl}>
                 <button className="bg-primary hover:bg-[#1048bc] text-white font-semibold px-7 py-3.5 rounded-xl transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0 text-sm">
                   List your business
                 </button>
-              </Link>
-              <Link to="/business/features">
+              </a>
+              <a href={`${businessUrl}/features`}>
                 <button className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl transition-all text-sm">
                   Explore business tools
                 </button>
-              </Link>
+              </a>
             </div>
           </motion.div>
 

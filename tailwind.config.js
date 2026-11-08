@@ -34,9 +34,9 @@ export default {
         "background-dark": "#111B35",
       },
       fontFamily: {
-        heading: ["Manrope", "sans-serif"],
-        sans: ["Inter", "sans-serif"],
-        display: ["Manrope", "sans-serif"],
+        heading: ["Plus Jakarta Sans", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "sans-serif"],
+        display: ["Plus Jakarta Sans", "sans-serif"],
       },
       borderRadius: {
         'btn': '0.75rem',    // 10-12px

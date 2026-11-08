@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const businessUrl = import.meta.env.VITE_BUSINESS_URL || 'http://localhost:5174';
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -53,14 +54,16 @@ const Navbar = () => {
           {/* Right: Actions */}
           <div className="flex items-center justify-end gap-3">
             <div className="hidden lg:flex items-center gap-3">
-              <button className="text-[14px] font-medium text-slate-700 px-4 py-2 rounded-xl hover:bg-slate-50 transition-colors">
-                Sign in
-              </button>
-              <Link to="/business">
+              <Link to="/login">
+                <button className="text-[14px] font-medium text-slate-700 px-4 py-2 rounded-xl hover:bg-slate-50 transition-colors">
+                  Sign in
+                </button>
+              </Link>
+              <a href={businessUrl}>
                 <button className="bg-primary hover:bg-[#1048bc] text-white text-[14px] font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm hover:shadow hover:-translate-y-0.5 active:translate-y-0">
                   List your business
                 </button>
-              </Link>
+              </a>
             </div>
 
             {/* Mobile Menu Button */}
@@ -128,18 +131,23 @@ const Navbar = () => {
                 </nav>
 
                 <div className="mt-auto space-y-3 pt-6 border-t border-[#E5EAF2]">
-                  <button className="w-full text-center font-medium text-slate-800 py-3 rounded-xl hover:bg-slate-50 transition-colors border border-[#E5EAF2]">
-                    Sign in
-                  </button>
                   <Link
-                    to="/business"
+                    to="/login"
                     onClick={() => setIsOpen(false)}
+                    className="block"
+                  >
+                    <button className="w-full text-center font-medium text-slate-800 py-3 rounded-xl hover:bg-slate-50 transition-colors border border-[#E5EAF2]">
+                      Sign in
+                    </button>
+                  </Link>
+                  <a
+                    href={businessUrl}
                     className="block"
                   >
                     <button className="w-full bg-primary hover:bg-[#1048bc] text-white font-semibold py-3.5 rounded-xl shadow-md transition-all text-center">
                       List your business
                     </button>
-                  </Link>
+                  </a>
                 </div>
               </div>
             </motion.div>
